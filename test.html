@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Report Hunger Spot</title>
+  <style>
+    :root {
+      --orange: #ffa500;
+      --orange-light: #ffb733;
+      --brown: #331900;
+      --black: #0e0a06;
+      --white: #ffffff;
+      --gray: #f4f4f4;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      background: var(--gray);
+      color: var(--black);
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+
+    /* NAVBAR */
+    header {
+      background: var(--brown);
+      color: #fff;
+      padding: 12px 24px;
+      position: sticky;
+      top: 0;
+      left: 0;
+      width: 100%;
+      z-index: 1000;
+    }
+    .nav {
+      max-width: 1100px;
+      margin: auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      font-size: 20px;
+      font-weight: 700;
+      text-decoration: none;
+      color: #fff;
+    }
+    .brand img {
+      height: 42px;
+      margin-right: 10px;
+    }
+    nav a {
+      color: #fff;
+      text-decoration: none;
+      padding: 8px 12px;
+      border-radius: 8px;
+    }
+    nav a:hover {
+      background: rgba(255,255,255,0.15);
+    }
+    .donate-btn {
+      background: var(--orange);
+      color: var(--brown)!important;
+      font-weight: 700;
+    }
+
+    /* REPORT FORM */
+    .report-box {
+      background: var(--white);
+      max-width: 500px;
+      width: 100%;
+      padding: 24px;
+      border-radius: 14px;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.1);
+      border: 1px solid #ddd;
+      margin: 40px auto;
+    }
+
+    h2 {
+      text-align: center;
+      margin-bottom: 20px;
+      color: var(--black);
+    }
+
+    label {
+      display: block;
+      margin-bottom: 6px;
+      font-weight: bold;
+      color: var(--black);
+    }
+
+    input, textarea {
+      width: 100%;
+      padding: 10px;
+      margin-bottom: 14px;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      font-size: 14px;
+      background: var(--white);
+      color: var(--black);
+    }
+
+    textarea {
+      min-height: 80px;
+      resize: vertical;
+    }
+
+    .btn {
+      display: block;
+      width: 100%;
+      padding: 12px;
+      font-size: 15px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: bold;
+      transition: 0.3s;
+      margin-bottom: 10px;
+    }
+
+    .btn-location {
+      background: dodgerblue;
+      color: white;
+    }
+    .btn-location:hover { background: #0076d6; }
+
+    .btn-submit {
+      background: var(--orange);
+      color: var(--black);
+    }
+    .btn-submit:hover { background: var(--orange-light); }
+
+    /* FOOTER */
+    footer {
+      background: var(--black);
+      color: #ddd;
+      padding: 20px;
+      text-align: center;
+      margin-top: auto;
+    }
+    footer small {
+      opacity: .7;
+      display: block;
+      margin-bottom: 10px;
+    }
+    .socials a {
+      color: var(--orange);
+      margin: 0 8px;
+      text-decoration: none;
+      font-weight: bold;
+      padding: 6px 12px;
+      border: 1px solid var(--orange);
+      border-radius: 8px;
+      transition: 0.3s;
+    }
+    .socials a:hover {
+      background: var(--orange);
+      color: var(--brown);
+    }
+  </style>
+</head>
+<body>
+  <!-- NAVBAR -->
+  <header>
+    <div class="nav">
+      <a href="#" class="brand">
+        <img src="logo.png" alt="Zero Hunger Logo">
+        Zero Hunger
+      </a>
+      <nav>
+        <a href="index.html" class="donate-btn">Home</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- REPORT FORM -->
+  <div class="report-box">
+    <h2>LOCATE</h2>
+
+<form id="reportForm">
+  <label for="address">Address:</label>
+  <input type="text" id="address" name="address" required>
+
+  <button type="button" class="btn btn-location" onclick="getLocation()">Use My Location</button>
+
+  <label for="details">Details:</label>
+  <textarea id="details" name="details" required></textarea>
+
+  <button type="submit" class="btn btn-submit">Submit Report</button>
+</form>   
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    <small>© 2025 Zero Hunger – Sharing is Caring.</small>
+    <div class="socials">
+      <a href="#" target="_blank">Instagram</a>
+      <a href="#" target="_blank">Twitter</a>
+      <a href="#" target="_blank">Facebook</a>
+    </div>
+  </footer>
+
+<script>
+  const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbw1o79IIyPgAIWgumW5USWV-NRQ5QPaCRcs07Tof5fmCgEYnY2LDM9wcg7UDMGd-PknAA/exec"; // Replace with your deployed script URL
+
+  document.getElementById("reportForm").addEventListener("submit", function(e){
+    e.preventDefault();
+
+    const data = {
+      address: document.getElementById("address").value,
+      details: document.getElementById("details").value
+    };
+
+    fetch(SCRIPT_URL, {
+      method: "POST",
+      body: JSON.stringify(data),
+      headers: { "Content-Type": "application/json" }
+    })
+    .then(res => res.text())
+    .then(response => {
+      alert("✅ Report submitted successfully!");
+      document.getElementById("reportForm").reset();
+    })
+    .catch(err => {
+      alert("❌ Error submitting report.");
+      console.error(err);
+    });
+  });
+
+  function getLocation() {
+    if (navigator.geolocation) {
+      navigator.geolocation.getCurrentPosition(success, error);
+    } else {
+      alert("Geolocation is not supported.");
+    }
+  }
+
+  function success(position) {
+    const lat = position.coords.latitude;
+    const lon = position.coords.longitude;
+
+    fetch(`https://nominatim.openstreetmap.org/reverse?format=json&lat=${lat}&lon=${lon}`)
+      .then(res => res.json())
+      .then(data => {
+        document.getElementById("address").value = data.display_name || `${lat}, ${lon}`;
+      })
+      .catch(() => {
+        document.getElementById("address").value = `${lat}, ${lon}`;
+      });
+  }
+
+  function error() {
+    alert("Unable to retrieve your location.");
+  }
+</script>
+</body>
+</html>
